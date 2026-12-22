@@ -1,0 +1,3 @@
+# 실제 SO-101을 움직일 때 필요한 구성 (Python 3.12 이상, torch가 함께 설치되어 용량이 크다)
+-r requirements.txt
+lerobot[feetech]==0.7.1

@@ -1,0 +1,16 @@
+# 비밀값
+.env
+*.env
+!.env.example
+
+# 장비마다 다른 값과 실행 기록 (책상 영상 포함)
+llm_control/agent/config.json
+llm_control/agent/calibration.json
+llm_control/agent/calibration_images/
+llm_control/agent/check_images/
+llm_control/agent/runs/
+llm_control/agent/STOP
+
+__pycache__/
+.pytest_cache/
+.venv/

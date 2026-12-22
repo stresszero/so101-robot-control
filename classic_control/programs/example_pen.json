@@ -1,0 +1,162 @@
+{
+  "format_version": 1,
+  "name": "example_pen",
+  "description": "예시. 녹화한 로봇과 책상에서만 맞는 값이므로 모의 로봇에서만 재생",
+  "created": "2026-12-21T15:43:07",
+  "updated": "2026-12-21T16:08:29",
+  "waypoints": [
+    {
+      "id": "21cb2b19",
+      "name": "P1",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": -3.209,
+        "shoulder_lift": -77.626,
+        "elbow_flex": 54.725,
+        "wrist_flex": 41.143,
+        "wrist_roll": 2.681,
+        "gripper": 35.337
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    },
+    {
+      "id": "90778776",
+      "name": "P2",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": -22.198,
+        "shoulder_lift": 19.692,
+        "elbow_flex": -12.0,
+        "wrist_flex": 66.989,
+        "wrist_roll": 2.593,
+        "gripper": 35.337
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    },
+    {
+      "id": "337b3c3f",
+      "name": "P3",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": -22.374,
+        "shoulder_lift": 21.099,
+        "elbow_flex": -12.0,
+        "wrist_flex": 67.077,
+        "wrist_roll": 2.681,
+        "gripper": 76.3
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    },
+    {
+      "id": "a57e3d84",
+      "name": "P4",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": -20.0,
+        "shoulder_lift": -64.615,
+        "elbow_flex": 41.099,
+        "wrist_flex": 30.505,
+        "wrist_roll": 2.505,
+        "gripper": 75.297
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    },
+    {
+      "id": "3bfed075",
+      "name": "P5",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": 54.286,
+        "shoulder_lift": -64.527,
+        "elbow_flex": 46.022,
+        "wrist_flex": 30.33,
+        "wrist_roll": 2.505,
+        "gripper": 75.297
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    },
+    {
+      "id": "18245626",
+      "name": "P6",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": 53.934,
+        "shoulder_lift": -26.725,
+        "elbow_flex": 7.341,
+        "wrist_flex": 74.198,
+        "wrist_roll": 2.593,
+        "gripper": 75.561
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    },
+    {
+      "id": "05bb9eb6",
+      "name": "P7",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": 54.549,
+        "shoulder_lift": -26.725,
+        "elbow_flex": 7.429,
+        "wrist_flex": 74.198,
+        "wrist_roll": 2.593,
+        "gripper": 13.408
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    },
+    {
+      "id": "88447801",
+      "name": "P8",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": 44.879,
+        "shoulder_lift": -26.637,
+        "elbow_flex": -34.505,
+        "wrist_flex": 74.11,
+        "wrist_roll": 2.593,
+        "gripper": 13.408
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    },
+    {
+      "id": "2dc10c34",
+      "name": "P9",
+      "kind": "joint",
+      "motion": "MoveJ",
+      "joints": {
+        "shoulder_pan": -1.802,
+        "shoulder_lift": -91.165,
+        "elbow_flex": 87.692,
+        "wrist_flex": 30.418,
+        "wrist_roll": 2.681,
+        "gripper": 13.408
+      },
+      "pose": null,
+      "speed": 50.0,
+      "dwell": 0.0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "port": null,
+  "robot_id": "follower",
+  "cameras": {"top": null, "wrist": null},
+  "top_crop": [0, 0, 1280, 720],
+  "workspace_mm": {"x": [120, 380], "y": [-300, 240], "z": [0, 300]},
+  "speed": 0.4,
+  "speed_near_table": 0.2,
+  "gripper_speed": 110,
+  "grip": {
+    "normal": {"torque": 400, "squeeze": 6, "speed": 0.4},
+    "firm": {"torque": 500, "squeeze": 10, "speed": 0.3}
+  },
+  "gripper_closed_at": null,
+  "tool_extension_mm": 0.0,
+  "model": "sol",
+  "reasoning_effort": "medium",
+  "max_calls": 25
+}

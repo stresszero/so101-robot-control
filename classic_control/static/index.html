@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SO-101 관절 티칭 & 재생</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>SO-101</strong> 관절 공간 티칭 &amp; 재생
+    <span id="mockBadge" class="badge warn hidden">모의 로봇</span>
+  </div>
+  <div class="conn">
+    <span id="modeBadge" class="badge">연결 안 됨</span>
+    <label>포트
+      <select id="portSelect"></select>
+    </label>
+    <button id="refreshPorts" class="icon" title="포트 목록 새로고침">⟳</button>
+    <label>ID <input id="robotId" size="9" value="follower"></label>
+    <button id="connectBtn" class="primary">연결</button>
+    <span id="hz" class="muted"></span>
+    <span id="wsDot" class="dot" title="서버 연결 상태"></span>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="col">
+  <!-- ============ 관절 / 토크 ============ -->
+  <section class="panel" id="jointPanel">
+    <div class="panel-head">
+      <h2>관절 상태 · 토크</h2>
+      <div class="btn-row">
+        <button id="torqueAllOn" class="ok">전체 토크 ON</button>
+        <button id="torqueAllOff" class="warn">전체 토크 OFF</button>
+      </div>
+    </div>
+    <p class="hint">손으로 가르칠 때: 팔을 <b>손으로 잡은 상태</b>에서 토크를 끄세요(중력으로 처집니다). 관절별로 끌 수도 있습니다.</p>
+    <div class="jog-opts">
+      조그 간격
+      <select id="jogStep">
+        <option value="0.5">0.5</option>
+        <option value="1">1</option>
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+      </select>
+      ° / %, 조그 속도
+      <input id="jogSpeed" type="number" min="1" max="100" value="20" class="num-s"> %
+    </div>
+    <div id="joints"></div>
+
+    <details class="direct">
+      <summary>관절 값 직접 입력해서 이동</summary>
+      <div id="directInputs" class="direct-grid"></div>
+      <div class="btn-row">
+        <button id="directFill">현재값 채우기</button>
+        <label>속도 <input id="directSpeed" type="number" min="1" max="100" value="20" class="num-s"> %</label>
+        <button id="directGo" class="primary">이동</button>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 직교 좌표 (기구학) ============ -->
+  <section class="panel hidden" id="cartPanel">
+    <div class="panel-head">
+      <h2>직교 좌표 · 기구학</h2>
+      <span class="muted">베이스 좌표계 · 툴 끝</span>
+    </div>
+    <div class="pose-grid" id="poseGrid"></div>
+    <p class="hint">5축 로봇이라 <b>X·Y·Z·피치·롤</b>만 지정할 수 있습니다(요는 위치로 정해짐). 피치 0° = 수평 전방, 90° = 수직 아래, 롤 = 손목 회전 관절.
+      조그는 <b>툴 끝이 직선으로</b> 움직이며 피치를 유지합니다. 처음엔 작은 간격으로 방향을 확인하세요.</p>
+    <div class="jog-opts">
+      간격
+      <select id="cartStepLin">
+        <option value="1">1</option><option value="5" selected>5</option><option value="10">10</option><option value="20">20</option>
+      </select> mm,
+      <select id="cartStepAng">
+        <option value="1">1</option><option value="5" selected>5</option><option value="10">10</option>
+      </select> °, 속도
+      <input id="cartSpeed" type="number" min="1" max="100" value="20" class="num-s"> %
+    </div>
+    <div class="cart-jog" id="cartJog"></div>
+
+    <details class="direct">
+      <summary>좌표 입력해서 이동</summary>
+      <div id="cartInputs" class="direct-grid"></div>
+      <div class="btn-row">
+        <button id="cartFill">현재값 채우기</button>
+        <select id="cartMotion">
+          <option value="MoveL">MoveL (직선)</option>
+          <option value="MoveJ">MoveJ (관절)</option>
+        </select>
+        <label>속도 <input id="cartMoveSpeed" type="number" min="1" max="100" value="20" class="num-s"> %</label>
+        <button id="cartGo" class="primary">이동</button>
+      </div>
+    </details>
+  </section>
+  </div>
+
+  <!-- ============ 티칭 포인트 ============ -->
+  <section class="panel" id="programPanel">
+    <div class="panel-head">
+      <h2>티칭 포인트</h2>
+      <div class="prog-name">
+        <input id="progName" placeholder="프로그램 이름">
+        <span id="dirtyMark" class="dirty hidden" title="저장되지 않은 변경">● 저장 안 됨</span>
+      </div>
+    </div>
+
+    <div class="record-bar">
+      <button id="recordBtn" class="record">● 현재 위치 기록 <kbd>R</kbd></button>
+      <label>기본 속도 <input id="newSpeed" type="number" min="1" max="100" value="50" class="num-s"> %</label>
+      <label>대기 <input id="newDwell" type="number" min="0" step="0.1" value="0" class="num-s"> s</label>
+      <label>이동 방식
+        <select id="newMotion">
+          <option value="MoveJ">MoveJ (관절)</option>
+          <option value="MoveL">MoveL (직선)</option>
+        </select>
+      </label>
+      <label>삽입 위치
+        <select id="insertPos">
+          <option value="end">맨 뒤</option>
+          <option value="after">선택 포인트 뒤</option>
+        </select>
+      </label>
+    </div>
+    <div class="view-toggle" id="viewToggle">
+      표시:
+      <button data-view="joint" class="sm on">관절값</button>
+      <button data-view="pose" class="sm">좌표값</button>
+      <span class="muted">MoveJ = 관절 보간 · MoveL = 툴 끝 직선 이동 (재생 시작 시 첫 접근은 항상 MoveJ)</span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="wpTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+      <div id="emptyMsg" class="empty">아직 티칭 포인트가 없습니다. 팔을 원하는 자세로 옮긴 뒤 <b>현재 위치 기록</b>을 누르세요.</div>
+    </div>
+  </section>
+
+  <!-- ============ 재생 / 파일 / 로그 ============ -->
+  <aside class="side">
+    <section class="panel">
+      <h2>재생</h2>
+      <div class="play-btns">
+        <button id="playBtn" class="primary big">▶ 처음부터 재생</button>
+        <button id="playFromBtn" class="big">▶ 선택 포인트부터</button>
+        <button id="pauseBtn" class="big">⏸ 일시정지</button>
+        <button id="stopBtn" class="danger big" title="Esc">■ 정지 <kbd>Esc</kbd></button>
+      </div>
+      <div class="play-opts">
+        <label>반복 <input id="loops" type="number" min="0" value="1" class="num-s"> 회 <span class="muted">(0 = 무한)</span></label>
+        <label><input id="stepMode" type="checkbox"> 스텝 모드 (포인트마다 멈춤)</label>
+      </div>
+      <div class="override">
+        <label>속도 오버라이드 <b id="ovrVal">100%</b></label>
+        <input id="override" type="range" min="5" max="100" step="5" value="100">
+      </div>
+      <div class="play-status" id="playStatus">대기 중</div>
+      <div class="progress"><div id="progressBar"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>프로그램 파일</h2>
+      <div class="btn-row">
+        <button id="saveBtn" class="primary">저장</button>
+        <button id="saveAsBtn">다른 이름으로</button>
+        <button id="newBtn">새 프로그램</button>
+      </div>
+      <ul id="fileList" class="file-list"></ul>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>로그</h2>
+      <ul id="log" class="log"></ul>
+    </section>
+  </aside>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
